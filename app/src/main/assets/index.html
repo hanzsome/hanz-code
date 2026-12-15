@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0A0F1E">
+<title>HANZ CODE</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="app">
+  <header id="bar">
+    <button id="bMenu" class="ib" aria-label="Riwayat chat"></button>
+    <div id="ttl"><div id="tTitle">HANZ CODE</div><div id="tSub"></div></div>
+    <button id="bFiles" class="ib" aria-label="File"></button>
+    <button id="bSet" class="ib" aria-label="Pengaturan"></button>
+  </header>
+  <main id="chat"><div id="msgs"></div></main>
+  <button id="bDown" class="down" hidden aria-label="Ke bawah"></button>
+  <section id="todo" hidden></section>
+  <footer id="dock">
+    <div id="slash" hidden></div>
+    <div id="atts"></div>
+    <div id="cmp">
+      <button id="bAtt" class="ib" aria-label="Lampirkan gambar"></button>
+      <textarea id="inp" rows="1" placeholder="Minta agent ngerjain sesuatu…" enterkeyhint="send" autocapitalize="sentences"></textarea>
+      <button id="bSend" class="send" aria-label="Kirim"></button>
+    </div>
+    <div id="meta">
+      <button id="bMode" class="chip"></button>
+      <button id="bCwd" class="chip mono"></button>
+      <span id="tok"></span>
+    </div>
+    <input id="fileIn" type="file" accept="image/*" multiple hidden>
+  </footer>
+</div>
+<aside id="drawer"></aside>
+<div id="scrim"></div>
+<div id="layer"></div>
+<div id="toast"></div>
+<script src="js/util.js"></script>
+<script src="js/md.js"></script>
+<script src="js/providers.js"></script>
+<script src="js/tools.js"></script>
+<script src="js/agent.js"></script>
+<script src="js/ui1.js"></script>
+<script src="js/ui2.js"></script>
+</body>
+</html>

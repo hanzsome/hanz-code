@@ -1,0 +1,57 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+// Keystore tetap (dibawa di repo) supaya APK hasil build berikutnya bisa meng-update yang lama tanpa uninstall.
+def ks = rootProject.file('keystore/hanz.p12')
+
+android {
+    namespace 'id.hanz.code'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'id.hanz.code'
+        minSdk 30
+        targetSdk 34
+        versionCode 1
+        versionName '1.0.0'
+    }
+
+    signingConfigs {
+        if (ks.exists()) {
+            hanz {
+                storeFile ks
+                storePassword 'hanzcode'
+                keyAlias 'hanz'
+                keyPassword 'hanzcode'
+                storeType 'pkcs12'
+            }
+        }
+    }
+
+    buildTypes {
+        debug {
+            if (ks.exists()) signingConfig signingConfigs.hanz
+        }
+        release {
+            minifyEnabled false
+            if (ks.exists()) signingConfig signingConfigs.hanz
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}
+
+dependencies {
+}
